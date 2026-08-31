@@ -1,0 +1,49 @@
+name: Fix up cask checksum
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "Casks/tartelet.rb"
+
+permissions:
+  contents: write
+
+jobs:
+  fixup-sha256:
+    if: startsWith(github.event.pull_request.head.ref, 'renovate/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+
+      - name: Recompute sha256 for the current version
+        id: checksum
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^ *version "\(.*\)"$/\1/p' Casks/tartelet.rb)
+          url="https://github.com/holoplot/tartelet/releases/download/v${version}/Tartelet.zip"
+          echo "Downloading ${url}"
+          new_sha256=$(curl -sSL --fail "$url" | shasum -a 256 | cut -d' ' -f1)
+          current_sha256=$(sed -n 's/^ *sha256 "\(.*\)"$/\1/p' Casks/tartelet.rb)
+
+          if [ "$new_sha256" = "$current_sha256" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          sed -i "s/^\( *sha256 \"\)[a-f0-9]\{64\}\(\"\)$/\1${new_sha256}\2/" Casks/tartelet.rb
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push fixup
+        if: steps.checksum.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Casks/tartelet.rb
+          git commit -m "Fix up sha256 for new Tartelet release"
+          git push origin HEAD:"${{ github.event.pull_request.head.ref }}"

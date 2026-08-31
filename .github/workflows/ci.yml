@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate-cask:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: brew style
+        run: brew style Casks/tartelet.rb
+
+      - name: brew audit
+        run: brew audit --cask Casks/tartelet.rb
+
+      - name: brew install
+        run: brew install --cask ./Casks/tartelet.rb
