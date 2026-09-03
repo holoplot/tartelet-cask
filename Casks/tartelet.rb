@@ -1,6 +1,6 @@
 cask "tartelet" do
-  version "0.12.0-holoplot.15"
-  sha256 "a96ec3b4326ba862263bc329a31a5f2be7bc2a2915a4955753f0c5887b82c6d2"
+  version "0.12.0-holoplot.17"
+  sha256 "3fe63fbb6ec59b7f467717f99e1d7a8d51162426c65532561f5117f8d2fe0524"
 
   url "https://github.com/holoplot/tartelet/releases/download/v#{version}/Tartelet.zip"
   name "Tartelet"
@@ -13,11 +13,6 @@ cask "tartelet" do
   end
 
   depends_on macos: :sonoma
-
-  # holoplot's release builds are ad-hoc signed (not notarized); skip
-  # quarantine so Gatekeeper doesn't block unattended launches on CI
-  # hosts. Verify on a real host — remove if unnecessary.
-  no_quarantine true
 
   app "Tartelet.app"
 
