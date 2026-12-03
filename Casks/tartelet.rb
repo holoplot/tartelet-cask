@@ -1,6 +1,6 @@
 cask "tartelet" do
-  version "0.12.0-holoplot.19"
-  sha256 "a7b4a92eb71eeb8829ed451445c8d6f9b2d7aefdc0fea8a32a7e794b290d0a49"
+  version "0.12.0-holoplot.20"
+  sha256 "fc3e43f89d184d4d76ae8c8003963a7599906c787601bf70ce27ce85510055e6"
 
   url "https://github.com/holoplot/tartelet/releases/download/v#{version}/Tartelet.zip"
   name "Tartelet"
@@ -16,10 +16,10 @@ cask "tartelet" do
 
   app "Tartelet.app"
 
+  zap trash: "~/Library/Preferences/dk.shape.Tartelet.plist"
+
   caveats <<~EOS
     Tartelet requires Tart to manage virtual machines:
       brew install cirruslabs/cli/tart
   EOS
-
-  zap trash: "~/Library/Preferences/dk.shape.Tartelet.plist"
 end
