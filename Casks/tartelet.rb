@@ -1,6 +1,6 @@
 cask "tartelet" do
-  version "0.12.0-holoplot.21"
-  sha256 "2823d1bea66e11488f805c1a0eed2292c758f9d3bd4d7360880742a5d4eb62fd"
+  version "0.12.0-holoplot.22"
+  sha256 "efae90043e1712590e024007bf04cf77deae585e4498002518e1f02e27633d91"
 
   url "https://github.com/holoplot/tartelet/releases/download/v#{version}/Tartelet.zip"
   name "Tartelet"
